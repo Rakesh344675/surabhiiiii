@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surabhi 💖</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    text-align:center;
+    font-family:sans-serif;
+}
+
+/* SLIDES */
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:1s;
+}
+.active{opacity:1;}
+
+/* CONTENT */
+.content{
+    position:absolute;
+    bottom:80px;
+    width:100%;
+}
+
+/* FINAL SCREEN */
+#final{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES -->
+<div class="slide active" style="background-image:url('photo1.jpg')"></div>
+<div class="slide" style="background-image:url('photo2.jpg')"></div>
+<div class="slide" style="background-image:url('photo3.jpg')"></div>
+
+<div class="content">
+<h1>Surabhi 💖</h1>
+<p>Advance Happy Birthday 🎉<br>You are very special ❤️</p>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final">
+<h1>🎂 Happy Birthday Surabhi 💖</h1>
+<p>Love you always ❤️</p>
+</div>
+
+<script>
+
+// SLIDES
+let slides = document.querySelectorAll(".slide");
+let i = 0;
+
+setInterval(()=>{
+    slides[i].classList.remove("active");
+    i = (i+1)%slides.length;
+    slides[i].classList.add("active");
+},3000);
+
+// AUTO FINAL SCREEN AFTER 10s
+setTimeout(()=>{
+    document.getElementById("final").style.display="flex";
+},10000);
+
+</script>
+
+</body>
+</html>
